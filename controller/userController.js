@@ -17,6 +17,11 @@ async function registerUser(req, res) {
       const userId = await User.insertUser(name, email, hashedPassword);
 
       const token = await generateToken(userId);
+
+      res.cookie("accessToken", token, {
+        httpOnly: true,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      });
       return res.json({
         massage: "user register",
         token: token,
@@ -47,8 +52,14 @@ async function userLogin(req, res) {
     } else {
       const token = await generateToken(user);
 
+      res.cookie("accessToken", token, {
+        httpOnly: true,
+        secure: false,
+        maxAge: 7 * 24 * 60 * 60 * 1000,
+      });
+
       return res.json({
-        massage: "user logged in successful",
+        massage: "user logged in successful , cookie created ",
         token: token,
       });
     }
