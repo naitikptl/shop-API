@@ -1,14 +1,21 @@
 const express = require("express");
 const cors = require("cors");
 const db = require("./config/db");
-
+const cookieparser = require("cookie-parser");
 const app = express();
 const corsOptions = {
-  origin: true, // This allows all origins - use only for development
+  // origin: true, // This allows all origins - use only for development
+  // optionsSuccessStatus: 200,
+
+  origin: true,
+
+  credentials: true,
+
   optionsSuccessStatus: 200,
 };
 
 app.use(express.json());
+app.use(cookieparser());
 app.use(cors(corsOptions));
 
 // user routes
