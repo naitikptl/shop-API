@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken");
 function verifyToken(req, res, next) {
-  const token = req.headers.authorization;
+  const token = req.cookies.accessToken;
   try {
     if (!token) {
       return res.status(402).json({
