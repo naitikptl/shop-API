@@ -29,6 +29,11 @@ const categoryRoute = require("./routes/categoryRoutes");
 app.use("/api", categoryRoute);
 app.use("/api/category", categoryRoute);
 
+// product routes
+const productRoutes = require("./routes/productRoutes");
+app.use("/api", productRoutes);
+app.use("/api/product", productRoutes);
+
 const port = process.env.PORT;
 const server = app.listen(port, () => {
   console.log(`server start on ${port}`);
