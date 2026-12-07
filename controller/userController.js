@@ -23,6 +23,7 @@ async function registerUser(req, res) {
         maxAge: 7 * 24 * 60 * 60 * 1000,
       });
       return res.json({
+        userId,
         massage: "user register",
         token: token,
       });
@@ -49,7 +50,10 @@ async function userLogin(req, res) {
 
     const isPasswordValid = await bcrypt.compare(password, user.password);
     if (!isPasswordValid) {
-      return res.status(401).json({ massage: "user password id invaild " });
+      return res.status(401).json({
+        success: false,
+        massage: "user password id invaild ",
+      });
     } else {
       const token = await generateToken(user);
 
@@ -61,6 +65,7 @@ async function userLogin(req, res) {
 
       return res.json({
         userId: user.id,
+        success: true,
         massage: "user logged in successful , cookie created ",
         token: token,
       });
