@@ -5,7 +5,7 @@ async function getMainCategory(req, res) {
     const categories = await Category.getMainCategories();
     return res.json({
       success: true,
-      data: categories,
+      category: categories,
     });
   } catch (error) {
     return res.status(404).json({
@@ -14,6 +14,8 @@ async function getMainCategory(req, res) {
     });
   }
 }
+
+
 
 module.exports = {
   getMainCategory,

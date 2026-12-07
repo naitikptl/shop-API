@@ -37,6 +37,7 @@ async function registerUser(req, res) {
 
 async function userLogin(req, res) {
   const { email, password } = req.body;
+
   try {
     if (!email || !password) {
       return res.status(402).json({ massage: "email and password is empty " });
@@ -59,6 +60,7 @@ async function userLogin(req, res) {
       });
 
       return res.json({
+        userId: user.id,
         massage: "user logged in successful , cookie created ",
         token: token,
       });
