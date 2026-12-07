@@ -3,8 +3,8 @@ function verifyToken(req, res, next) {
   const token = req.cookies.accessToken;
   try {
     if (!token) {
-      return res.status(402).json({
-        massage: "token is missing ",
+      return res.status(401).json({
+        massage: "token is  missing ",
       });
     } else {
       const encoded = jwt.verify(token, process.env.JWT_SECRET);

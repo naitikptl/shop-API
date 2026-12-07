@@ -77,6 +77,22 @@ async function userLogin(req, res) {
   }
 }
 
+async function isLoggedIn(req, res) {
+  return res.json({
+    userId: res.user.userId,
+  });
+}
+
+async function logoutUser(req, res) {
+  res.clearCookie("accessToken", {
+    httpOnly: true,
+    secure: false,
+  });
+  return res.json({
+    message: "user logged out ",
+    success: true,
+  });
+}
 async function getUserProfile(req, res) {
   const userId = res.user.userId;
 
@@ -177,4 +193,6 @@ module.exports = {
   updateUser,
   getUserAddress,
   addUserAddress,
+  logoutUser,
+  isLoggedIn,
 };
