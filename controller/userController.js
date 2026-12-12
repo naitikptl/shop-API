@@ -23,7 +23,7 @@ async function registerUser(req, res) {
         maxAge: 7 * 24 * 60 * 60 * 1000,
       });
       return res.json({
-        userId,
+        userId: userId,
         massage: "user register",
         token: token,
       });
@@ -55,7 +55,7 @@ async function userLogin(req, res) {
         massage: "user password id invaild ",
       });
     } else {
-      const token = await generateToken(user);
+      const token = await generateToken(user.id);
 
       res.cookie("accessToken", token, {
         httpOnly: true,
@@ -117,6 +117,7 @@ async function getUserProfile(req, res) {
 async function updateUser(req, res) {
   const user = res.user.userId;
   const { name, email, phone } = req.body;
+  console.log(name, email, phone);
 
   try {
     const updatedData = User.upDateUser(name, email, phone, user);
@@ -133,6 +134,7 @@ async function updateUser(req, res) {
 
 async function getUserAddress(req, res) {
   const userId = res.user.userId;
+  console.log("user id come", userId);
   try {
     const result = await User.getUserAddress(userId);
     return res.json({
@@ -148,7 +150,6 @@ async function getUserAddress(req, res) {
 async function addUserAddress(req, res) {
   const userId = res.user.userId;
 
-  const user = await User.getUserById(userId);
   const {
     full_name,
     phone,
@@ -159,30 +160,53 @@ async function addUserAddress(req, res) {
     pincode,
     country,
   } = req.body;
-  try {
-    if (!user) {
-      return res.status(404).json({
-        message: "user not found ",
+
+  const result = await User.getUserAddress(userId);
+
+  if (result) {
+    try {
+      const result = await User.upDateUserAddress(
+        userId,
+        full_name,
+        phone,
+        address_line1,
+        address_line2,
+        city,
+        state,
+        pincode,
+        country,
+      );
+
+      return res.status(200).json({
+        success: true,
+        address: result,
+      });
+    } catch (error) {
+      return res.status(400).json({
+        message: "internal error ",
       });
     }
-    const addressData = await User.insertUserAddress(
-      userId,
-      full_name,
-      phone,
-      address_line1,
-      address_line2,
-      city,
-      state,
-      pincode,
-      country,
-    );
-    return res.json({
-      message: "address saved",
-    });
-  } catch (error) {
-    return res.status(402).json({
-      message: "internal error",
-    });
+  } else {
+    try {
+      const result = await User.insertUserAddress(
+        userId,
+        full_name,
+        phone,
+        address_line1,
+        address_line2,
+        city,
+        state,
+        pincode,
+        country,
+      );
+      return res.status(200).json({
+        message: "address saved",
+      });
+    } catch (error) {
+      return res.status(400).json({
+        message: "internal error ",
+      });
+    }
   }
 }
 

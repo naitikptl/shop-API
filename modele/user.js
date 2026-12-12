@@ -45,12 +45,13 @@ async function getUserAddress(userId) {
     const values = [userId];
     const result = await queryDatabase(sql, values);
 
-    return result;
+    return result[0];
   } catch (error) {
     console.error("backend error", error);
   }
 }
-async function insertUserAddress(
+
+async function upDateUserAddress(
   userId,
   fullName,
   phone,
@@ -61,10 +62,6 @@ async function insertUserAddress(
   pincode,
   country,
 ) {
-  console.log("user address come", userId);
-  console.log(fullName);
-  // const sql = `UPDATE  addresses (user_id, full_name, phone, address_line1, address_line2, city, state, pincode, country )
-  // VALUES(?,?,?,?,?,?,?,?,?)`;
   const sql = `UPDATE addresses SET full_name=? , phone=? , address_line1=?,address_line2=? , city =?,state=?, pincode=?,country=?
  WHERE user_id=?`;
   try {
@@ -87,6 +84,39 @@ async function insertUserAddress(
   }
 }
 
+async function insertUserAddress(
+  userId,
+  fullName,
+  phone,
+  address_line1,
+  address_line2,
+  city,
+  state,
+  pincode,
+  country,
+) {
+  try {
+    const sql = `INSERT INTO  addresses (user_id, full_name, phone, address_line1, address_line2, city, state, pincode, country )
+  VALUES(?,?,?,?,?,?,?,?,?)`;
+    const valuse = [
+      userId,
+      fullName,
+      phone,
+      address_line1,
+      address_line2,
+      city,
+      state,
+      pincode,
+      country,
+    ];
+    const result = await queryDatabase(sql, valuse);
+    return result;
+  } catch (error) {
+    console.log(error);
+    throw error;
+  }
+}
+
 async function upDateUser(name, email, phone, userId) {
   const sql = `UPDATE users SET name=? , email =? , phone=?
   WHERE id=?`;
@@ -103,4 +133,5 @@ module.exports = {
   getUserAddress,
   insertUserAddress,
   upDateUser,
+  upDateUserAddress,
 };

@@ -1,10 +1,10 @@
 const jwt = require("jsonwebtoken");
 require("dotenv").config();
 
-async function generateToken(user) {
+async function generateToken(userId) {
   const token = await jwt.sign(
     {
-      userId: user.id,
+      userId: userId,
     },
     process.env.JWT_SECRET,
     {
